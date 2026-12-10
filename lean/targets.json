@@ -9,5 +9,35 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261210-063123-1B5E-DumitruFrancoMerinoComplexAlternativeMeanLinearization",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "Let $f:(0,\\infty)\\to(0,\\infty)$ be continuous with $f(1)=1$. For Hermitian positive definite complex matrices $A,B$ of the same size, put\n$$Y=A^{-1}\\sharp B=A^{-1/2}(A^{1/2}BA^{1/2})^{1/2}A^{-1/2},$$\nwhere $\\sharp$ is the matrix geometric mean. The alternative mean associated with $f$ is $f(Y)Af(Y)$, with $f(Y)$ defined by spectral functional calculus. Call it linearizable if $f(Y)Af(Y)=aA+bB$ for some $a,b\\in\\mathbb{R}$.\n\nFor which functions $f$ does the following equivalence hold for every finite size and every such pair $A,B$?\n$$f(Y)Af(Y)\\text{ is linearizable}\\quad\\Longleftrightarrow\\quad AB=BA\\ \\text{and}\\ |\\operatorname{Spec}(Y)|\\le 2.$$\n\nThe Lean target states that this property holds exactly when $f$ and $x\\mapsto f(x)/x$ are both injective on $(0,\\infty)$ and the function $s\\mapsto f(\\sqrt{s})^2$ is strictly convex or strictly concave on the whole interval $(0,\\infty)$.",
+          "title": "Dumitru–Franco–Merino’s linearization question for alternative means of complex matrices",
+          "value": "The characterization reduces a linearization condition on pairs of matrices of every finite size to injectivity and curvature conditions on a scalar function."
+        },
+        "zh": {
+          "statement": "设 $f:(0,\\infty)\\to(0,\\infty)$ 连续且 $f(1)=1$。对任意同阶复厄米正定矩阵 $A,B$，令\n$$Y=A^{-1}\\sharp B=A^{-1/2}(A^{1/2}BA^{1/2})^{1/2}A^{-1/2},$$\n其中 $\\sharp$ 为矩阵几何均值。由 $f$ 确定的替代均值为 $f(Y)Af(Y)$，其中 $f(Y)$ 由谱函数演算定义。若存在 $a,b\\in\\mathbb{R}$ 使得 $f(Y)Af(Y)=aA+bB$，则称这个均值可线性化。\n\n哪些函数 $f$ 能使下列等价关系对任意有限阶数及任意上述矩阵对 $A,B$ 均成立？\n$$f(Y)Af(Y)\\text{ 可线性化}\\quad\\Longleftrightarrow\\quad AB=BA\\ \\text{且}\\ |\\operatorname{Spec}(Y)|\\le 2.$$\n\nLean 目标断言，上述性质成立当且仅当 $f$ 和 $x\\mapsto f(x)/x$ 在 $(0,\\infty)$ 上均为单射，且函数 $s\\mapsto f(\\sqrt{s})^2$ 在整个区间 $(0,\\infty)$ 上严格凸或严格凹。",
+          "title": "Dumitru–Franco–Merino 关于复矩阵替代均值的线性化问题",
+          "value": "该刻画把任意有限阶矩阵对上的线性化条件化为标量函数的单射性与严格凸凹性条件。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Raluca Dumitru",
+          "Jose Franco",
+          "Allan Merino"
+        ],
+        "locator": "§1, p. 3, unnumbered Question beginning “Can we characterize all functions”; restated in Remark 4.4, p. 11. This entry takes the complex-matrix case of the scalar domains in §2, p. 3.",
+        "path": "README.md",
+        "prior_credit": "Dumitru, Franco, and Merino give sufficient conditions in Theorem 4.2 and Remark 4.3. Theorem 3.2 settles the Wasserstein example. TrureTuring’s fixed declaration D5.S3.Quantum.Matrix.AlternativeMeanLinearization.result proves the characterization in the complex-matrix case.",
+        "revision": "37e69eba614f82f392798bd134363fd2fd1371bf",
+        "sha256": "335659663e085d63bd25d792abb77481fa40133f020463fc400d5481e98c8dae"
+      },
+      "state": "preparing",
+      "target_digest": "3d35563baa446987473902b2de2bd7d3821da0e7b54cefc3ed50e0260ec29b83"
+    }
+  }
 }
