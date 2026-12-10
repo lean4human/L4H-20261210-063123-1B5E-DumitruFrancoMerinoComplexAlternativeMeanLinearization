@@ -1,0 +1,85 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "Zero and negative arguments impose no conditions on a Lean extension outside the positive interval. The source function is defined on that open interval.",
+      "clause": "scalar-hypotheses",
+      "conclusion": "For each function satisfying the three premises, the consequent is the full equivalence between the all-size matrix property and the scalar criterion.",
+      "definitions": "The Lean type uses a real-valued function of a real variable. Set.Ioi 0 restricts continuity and injectivity to the positive domain, and the positivity premise restricts its image there.",
+      "dependencies": "The scalar domain and normalization come from Definition 2.3, p. 5. Mathlib supplies ContinuousOn and the open ray Set.Ioi 0.",
+      "hypotheses": "Definition 2.3 includes continuity, strictly positive output for strictly positive input, and f(1) equal to one. All three precede the characterization in Lean.",
+      "nonvacuity": "The constant function one and the Wasserstein representing function both satisfy the stated scalar premises, so the domain of functions is inhabited.",
+      "quantifiers": "Lean quantifies universally over the representing function. The positivity premise ranges over each real x greater than zero, and the normalization fixes its value at one.",
+      "scope_and_credit": "Dumitru, Franco, and Merino supply the admissible class. The fixed TrureTuring theorem retains the same three premises for the complex characterization.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "For equal positive definite inputs the displayed geometric mean gives the identity. At size zero all matrix products have empty index sets.",
+      "clause": "geometric-mean",
+      "conclusion": "The helper computes the geometric mean of the inverse of A with B. The matrix clause uses that same Y in both the functional calculus and the spectral bound.",
+      "definitions": "Real rpow in the matrix functional calculus gives inverse square roots of A on both sides of the positive square root of A to the one-half times B times A to the one-half.",
+      "dependencies": "Remark 2.2(2) gives the geometric mean formula, and its Eq. (1) identifies the positive solution of YAY = B. The Lean helper has the same body as upstream gmInv.",
+      "hypotheses": "The matrix equivalence supplies positive definiteness of both inputs. Under these premises A is invertible and the middle product is positive definite.",
+      "nonvacuity": "Positive scalar inputs already give valid instances of the helper, and arbitrary positive definite matrix pairs of the same size enter the statement.",
+      "quantifiers": "At each finite complex size the helper takes the same pair A and B as the matrix clause. Its result is used as Y for that pair.",
+      "scope_and_credit": "The geometric mean is defined in the paper, p. 4, over its stated scalar domains. The Lean helper is instantiated with complex matrices.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Zero coefficients are allowed, as are negative coefficients, and there is no sum constraint. A scalar matrix pair or coincident inputs can admit multiple witnesses.",
+      "clause": "linearizability",
+      "conclusion": "The Lean existential is exactly the left side of the pairwise equivalence. It requires equality of matrices with the real linear combination.",
+      "definitions": "The mean is cfc f Y multiplied by A and then by cfc f Y. Real scalar multiplication is used on each summand a times A and b times B.",
+      "dependencies": "Definition 2.3 and Eq. (6) give the product and its functional calculus. Remark 2.2(1) and the start of the proof of Theorem 4.2 give the real-coefficient equality.",
+      "hypotheses": "The antecedent supplies positive definite inputs, and the function is continuous on the positive spectral domain. The coefficients lie in the whole real field.",
+      "nonvacuity": "When A equals B and is positive definite, Y is the identity, so normalization gives the mean A. The witnesses a equal to one and b equal to zero are valid.",
+      "quantifiers": "For each fixed f and fixed matrix pair the witnesses a and b are existentially quantified together. The pair may therefore change the values of both coefficients.",
+      "scope_and_credit": "The paper defines the alternative mean and uses this linearization equation. The upstream Linearizable predicate expands to the same existential.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The bound is inclusive and counts distinct eigenvalues. Size zero causes no extra constraint since the only matrices are empty, commute, and admit zero linearization coefficients.",
+      "clause": "matrix-equivalence",
+      "conclusion": "Both implications are required. Linearizability implies commutation and a spectral count at most two, and that conjunction implies linearizability.",
+      "definitions": "The real spectrum of the Hermitian Y is the set of its distinct eigenvalues. Lean expresses commutation by multiplication equality and bounds the cardinality using ncard.",
+      "dependencies": "The p. 3 Question and p. 11 Remark 4.4 give the equivalence. Section 2 and Remark 2.1(2) specify positive definite matrices and the spectral set.",
+      "hypotheses": "Both A.PosDef and B.PosDef guard the pairwise equivalence. The hypotheses on the fixed representing function apply throughout the universal matrix statement.",
+      "nonvacuity": "The identity pair in each positive size is covered. Noncommuting pairs can occur from size two, and a spectrum with three values can occur from size three.",
+      "quantifiers": "For a single fixed f the inner equivalence must hold at every natural-number order and for every same-order complex positive definite pair. The scalar witnesses stay inside that pairwise test.",
+      "scope_and_credit": "The authors ask this question across their scalar domains. The frozen target uses the complex case throughout. Theorems 2.4 and 3.2 give a general reverse implication and a Wasserstein special case, respectively.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The quotient is tested only at strictly positive x. Neither injectivity assertion gives a requirement for any extension of f to the closed ray.",
+      "clause": "injectivity",
+      "conclusion": "The two injectivity assertions are conjoined with the curvature disjunction. The all-size property implies both, and both enter the converse together with curvature.",
+      "definitions": "Set.InjOn f is the injectivity of f, and the separate Set.InjOn on the lambda x gives injectivity of f(x) divided by x.",
+      "dependencies": "Remark 4.3 explicitly mentions quotient injectivity as part of a sufficient class. Lean uses Mathlib Set.InjOn for both conditions, as stated at upstream lines 629–630.",
+      "hypotheses": "Both assertions take Set.Ioi 0, where division by x is defined with a nonzero denominator. The three function premises stay outside the whole equivalence.",
+      "nonvacuity": "The paper’s Wasserstein function (1+x)/2 is strictly increasing and its quotient is 1/2 plus 1/(2x), which is strictly decreasing on the tested domain.",
+      "quantifiers": "The two injectivity assertions each quantify over pairs of positive real arguments. They apply to the same f as the universally quantified matrix property.",
+      "scope_and_credit": "The full necessity and sufficiency of the two injectivity conditions together with curvature belong to the pinned TrureTuring result. The paper gives partial sufficient conditions.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The curvature test uses s greater than zero without imposing an endpoint value. Strict curvature applies to the whole interval and excludes affine behavior there.",
+      "clause": "curvature-and-outer-equivalence",
+      "conclusion": "The exact right-hand side is injectivity of f and of its quotient together with strict convexity or strict concavity. The outer biconditional requires necessity and sufficiency.",
+      "definitions": "The scalar transform evaluates f at Real.sqrt s and squares the result. StrictConvexOn and StrictConcaveOn describe the two global alternatives.",
+      "dependencies": "Remark 2.5(2) identifies the transformed scalar function in the commutative setting, and Eq. (9) shows how it enters the eigenvalue relation. The pinned declaration states the complete criterion.",
+      "hypotheses": "The interval Set.Ioi 0 ensures that square roots feeding into f are positive. The three premises on f remain outside the outer biconditional.",
+      "nonvacuity": "For the Wasserstein function the transformed function is (1+s+2 sqrt(s))/4, which is strictly concave on the positive interval. This supplies a compatible instance.",
+      "quantifiers": "Both strict curvature predicates range over the whole open positive interval for the same f. The outer equivalence relates one scalar criterion to the entire universal matrix statement.",
+      "scope_and_credit": "The Question and Remark 4.4 ask for the characterization. The strict curvature disjunction and the two directions of the outer equivalence come from the pinned TrureTuring theorem for complex matrices.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "8406e84b138501e5596e803c749e7854866ea6aee1f17dbf9865a3f3599b48b4",
+  "repository": "lean4human/L4H-20261210-063123-1B5E-DumitruFrancoMerinoComplexAlternativeMeanLinearization",
+  "reviewer_operation": "site-review-3xvJXxHkGmPrfAh-ZD_QNPSOKot_iQSYtQLcau26m9E",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The clauses cover the admissible scalar function, the geometric mean and spectral functional calculus, the real-coefficient linearizability equation, the universally quantified pairwise equivalence, and the complete scalar criterion with both directions of the outer equivalence. The original question and its restatement coincide for complex matrices. The paper supplies definitions and partial results, and the pinned TrureTuring declaration supplies the full complex characterization.",
+  "source_digest": "335659663e085d63bd25d792abb77481fa40133f020463fc400d5481e98c8dae",
+  "target_id": "proposition"
+}
