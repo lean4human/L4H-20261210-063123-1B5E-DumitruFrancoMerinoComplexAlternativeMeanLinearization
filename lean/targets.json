@@ -24,6 +24,30 @@
           "value": "该刻画把任意有限阶矩阵对上的线性化条件化为标量函数的单射性与严格凸凹性条件。"
         }
       },
+      "review": {
+        "boundary_cases": "The scalar interval excludes zero. The matrix bound includes spectra of one and two values. The empty matrix case in the natural-number binder is automatic because the empty spectrum has cardinality zero, the empty products commute, and zero coefficients witness linearizability.",
+        "correspondence": {
+          "conclusion": "The pairwise equivalence couples linearizability to commutation and at most two distinct eigenvalues of Y. The all-size property holds iff both injectivity conditions and one of the two global strict curvature conditions hold.",
+          "correspondence": "The frozen target uses real matrix functional calculus and real spectrum cardinality. The geometric mean helper has the upstream gmInv body, and unfolding Rigid, Linearizable and altMean exposes the frozen left side. The scalar right sides coincide.",
+          "definitions": "Remark 2.1(2), Remark 2.2, and Definition 2.3 fix the spectrum, geometric mean, real linear combination, and alternative mean. Section 4, Eq. (6), makes the spectral functional calculus explicit.",
+          "hypotheses": "The function is positive and continuous on the positive reals with value one at one. A and B are same-order complex Hermitian positive definite matrices, and the size varies over the natural numbers.",
+          "reviewer": "site-review-3xvJXxHkGmPrfAh-ZD_QNPSOKot_iQSYtQLcau26m9E",
+          "scope": "The paper uses real, complex and quaternionic matrices. This registration takes the complex case at all finite orders. The pinned formal theorem has that same scope.",
+          "source_statement": "The unnumbered Question on p. 3 and Remark 4.4 on p. 11 of arXiv:2606.25150v1 ask for the same characterization. The frozen manuscript specifies complex matrices."
+        },
+        "dependencies": "The target imports Mathlib for matrices, positive definiteness, functional calculus, spectrum and convexity. The solution imports the pinned TrureTuring declaration in addition to Target.",
+        "domains": "The source functions and both injectivity tests use the open positive real interval. The Lean functions extend to real inputs, the matrix entries are complex, the functional calculus and spectrum are real, and the linear combination has real coefficients.",
+        "evidence": {
+          "audit_sha256": "acb4b185fab2918e7fe8174edbacf3e9cd8f281a7b98787ad8e468693370da7e",
+          "owner_pull_request": 1,
+          "proposal_sha256": "8406e84b138501e5596e803c749e7854866ea6aee1f17dbf9865a3f3599b48b4"
+        },
+        "nonvacuity": "Positive definite identity matrices provide instances in each positive order. The Wasserstein representing function satisfies the function premises, and the paper gives the identity function as an example for which the all-size property fails.",
+        "preparer": "site-publication-37e69eba614f82f392798bd134363fd2fd1371bf",
+        "reviewer": "site-review-3xvJXxHkGmPrfAh-ZD_QNPSOKot_iQSYtQLcau26m9E",
+        "source_sha256": "335659663e085d63bd25d792abb77481fa40133f020463fc400d5481e98c8dae",
+        "target_digest": "3d35563baa446987473902b2de2bd7d3821da0e7b54cefc3ed50e0260ec29b83"
+      },
       "source": {
         "authors": [
           "Raluca Dumitru",
@@ -36,7 +60,7 @@
         "revision": "37e69eba614f82f392798bd134363fd2fd1371bf",
         "sha256": "335659663e085d63bd25d792abb77481fa40133f020463fc400d5481e98c8dae"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "3d35563baa446987473902b2de2bd7d3821da0e7b54cefc3ed50e0260ec29b83"
     }
   }

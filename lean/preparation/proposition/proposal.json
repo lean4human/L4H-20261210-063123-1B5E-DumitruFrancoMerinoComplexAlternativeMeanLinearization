@@ -1,0 +1,107 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Let $f:(0,\\infty)\\to(0,\\infty)$ be continuous with $f(1)=1$.",
+      "id": "scalar-hypotheses",
+      "lean_fragment": "∀ (f : ℝ → ℝ), ContinuousOn f (Set.Ioi 0) →\n    (∀ x, 0 < x → 0 < f x) → f 1 = 1 →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Let $f:(0,\\infty)\\to(0,\\infty)$ be continuous with $f(1)=1$. For Hermitian positive definite complex matrices $A,B$ of the same size, put\n$$Y=A^{-1}\\sharp B=A^{-1/2}(A^{1/2}BA^{1/2})^{1/2}A^{-1/2},$$\nwhere $\\sharp$ is the matrix geometric mean. The alternative mean associated with $f$ is $f(Y)Af(Y)$, with $f(Y)$ defined by spectral functional calculus. Call it linearizable if $f(Y)Af(Y)=aA+bB$ for some $a,b\\in\\mathbb{R}$.",
+      "id": "geometric-mean",
+      "lean_fragment": "noncomputable def dumitruFrancoMerinoGmInv {n : ℕ}\n    (A B : Matrix (Fin n) (Fin n) ℂ) : Matrix (Fin n) (Fin n) ℂ :=\n  cfc (fun x : ℝ => x ^ (-(1 / 2 : ℝ))) A *\n    cfc (fun x : ℝ => x ^ (1 / 2 : ℝ))\n      (cfc (fun x : ℝ => x ^ (1 / 2 : ℝ)) A * B *\n        cfc (fun x : ℝ => x ^ (1 / 2 : ℝ)) A) *\n    cfc (fun x : ℝ => x ^ (-(1 / 2 : ℝ))) A",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "where $\\sharp$ is the matrix geometric mean. The alternative mean associated with $f$ is $f(Y)Af(Y)$, with $f(Y)$ defined by spectral functional calculus. Call it linearizable if $f(Y)Af(Y)=aA+bB$ for some $a,b\\in\\mathbb{R}$.",
+      "id": "linearizability",
+      "lean_fragment": "let Y := dumitruFrancoMerinoGmInv A B\n      (∃ a b : ℝ, cfc f Y * A * cfc f Y = a • A + b • B) ↔",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For which functions $f$ does the following equivalence hold for every finite size and every such pair $A,B$?\n$$f(Y)Af(Y)\\text{ is linearizable}\\quad\\Longleftrightarrow\\quad AB=BA\\ \\text{and}\\ |\\operatorname{Spec}(Y)|\\le 2.$$",
+      "id": "matrix-equivalence",
+      "lean_fragment": "((∀ (n : ℕ) (A B : Matrix (Fin n) (Fin n) ℂ), A.PosDef → B.PosDef →\n      let Y := dumitruFrancoMerinoGmInv A B\n      (∃ a b : ℝ, cfc f Y * A * cfc f Y = a • A + b • B) ↔\n        (A * B = B * A ∧ (spectrum ℝ Y).ncard ≤ 2)) ↔",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The Lean target states that this property holds exactly when $f$ and $x\\mapsto f(x)/x$ are both injective on $(0,\\infty)$ and the function $s\\mapsto f(\\sqrt{s})^2$ is strictly convex or strictly concave on the whole interval $(0,\\infty)$.",
+      "id": "injectivity",
+      "lean_fragment": "(Set.InjOn f (Set.Ioi 0) ∧\n        Set.InjOn (fun x => f x / x) (Set.Ioi 0) ∧",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The Lean target states that this property holds exactly when $f$ and $x\\mapsto f(x)/x$ are both injective on $(0,\\infty)$ and the function $s\\mapsto f(\\sqrt{s})^2$ is strictly convex or strictly concave on the whole interval $(0,\\infty)$.",
+      "id": "curvature-and-outer-equivalence",
+      "lean_fragment": "(A * B = B * A ∧ (spectrum ℝ Y).ncard ≤ 2)) ↔\n      (Set.InjOn f (Set.Ioi 0) ∧\n        Set.InjOn (fun x => f x / x) (Set.Ioi 0) ∧\n        (StrictConvexOn ℝ (Set.Ioi 0) (fun s => f (Real.sqrt s) ^ 2) ∨\n          StrictConcaveOn ℝ (Set.Ioi 0) (fun s => f (Real.sqrt s) ^ 2))))",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-37e69eba614f82f392798bd134363fd2fd1371bf",
+  "reading": {
+    "en": {
+      "contribution": "For complex matrices, the target characterizes the functions by two injectivity conditions and global strict convexity or strict concavity of the squared function evaluated at a square root.",
+      "credit": "Raluca Dumitru, Jose Franco, and Allan Merino pose the question in §1 and Remark 4.4 of arXiv:2606.25150v1. Their paper gives partial general results and settles the Wasserstein case. The pinned TrureTuring declaration gives the full characterization for complex matrices.",
+      "motivation": "The paper asks which representing functions let linearizability of an alternative mean detect matrix commutation and at most two distinct geometric spectral values in every finite size.",
+      "statement": "Let $f:(0,\\infty)\\to(0,\\infty)$ be continuous with $f(1)=1$. For Hermitian positive definite complex matrices $A,B$ of the same size, put\n$$Y=A^{-1}\\sharp B=A^{-1/2}(A^{1/2}BA^{1/2})^{1/2}A^{-1/2},$$\nwhere $\\sharp$ is the matrix geometric mean. The alternative mean associated with $f$ is $f(Y)Af(Y)$, with $f(Y)$ defined by spectral functional calculus. Call it linearizable if $f(Y)Af(Y)=aA+bB$ for some $a,b\\in\\mathbb{R}$.\n\nFor which functions $f$ does the following equivalence hold for every finite size and every such pair $A,B$?\n$$f(Y)Af(Y)\\text{ is linearizable}\\quad\\Longleftrightarrow\\quad AB=BA\\ \\text{and}\\ |\\operatorname{Spec}(Y)|\\le 2.$$\n\nThe Lean target states that this property holds exactly when $f$ and $x\\mapsto f(x)/x$ are both injective on $(0,\\infty)$ and the function $s\\mapsto f(\\sqrt{s})^2$ is strictly convex or strictly concave on the whole interval $(0,\\infty)$.",
+      "title": "Dumitru–Franco–Merino’s linearization question for alternative means of complex matrices"
+    },
+    "zh": {
+      "contribution": "目标刻画复矩阵情形。充要条件是表示函数及其除以自变量所得的函数均为单射，并且把自变量开平方、代入表示函数再平方所得的函数在整个正实区间上严格凸或严格凹。",
+      "credit": "Raluca Dumitru、Jose Franco 和 Allan Merino 在 arXiv:2606.25150v1 第 1 节及评注 4.4 提出问题。论文给出部分一般结论并解决 Wasserstein 均值情形。固定的 TrureTuring 声明给出复矩阵情形的完整刻画。",
+      "motivation": "论文询问哪些表示函数能使替代均值的可线性化与矩阵交换且几何均值至多有两个互异特征值等价，并要求该性质对每个有限阶数成立。",
+      "statement": "设 $f:(0,\\infty)\\to(0,\\infty)$ 连续且 $f(1)=1$。对任意同阶复厄米正定矩阵 $A,B$，令\n$$Y=A^{-1}\\sharp B=A^{-1/2}(A^{1/2}BA^{1/2})^{1/2}A^{-1/2},$$\n其中 $\\sharp$ 为矩阵几何均值。由 $f$ 确定的替代均值为 $f(Y)Af(Y)$，其中 $f(Y)$ 由谱函数演算定义。若存在 $a,b\\in\\mathbb{R}$ 使得 $f(Y)Af(Y)=aA+bB$，则称这个均值可线性化。\n\n哪些函数 $f$ 能使下列等价关系对任意有限阶数及任意上述矩阵对 $A,B$ 均成立？\n$$f(Y)Af(Y)\\text{ 可线性化}\\quad\\Longleftrightarrow\\quad AB=BA\\ \\text{且}\\ |\\operatorname{Spec}(Y)|\\le 2.$$\n\nLean 目标断言，上述性质成立当且仅当 $f$ 和 $x\\mapsto f(x)/x$ 在 $(0,\\infty)$ 上均为单射，且函数 $s\\mapsto f(\\sqrt{s})^2$ 在整个区间 $(0,\\infty)$ 上严格凸或严格凹。",
+      "title": "Dumitru–Franco–Merino 关于复矩阵替代均值的线性化问题"
+    }
+  },
+  "repository": "lean4human/L4H-20261210-063123-1B5E-DumitruFrancoMerinoComplexAlternativeMeanLinearization",
+  "review_scope": {
+    "boundary_cases": "The scalar interval excludes zero. The matrix bound includes spectra of one and two values. The empty matrix case in the natural-number binder is automatic because the empty spectrum has cardinality zero, the empty products commute, and zero coefficients witness linearizability.",
+    "correspondence": {
+      "conclusion": "The pairwise equivalence couples linearizability to commutation and at most two distinct eigenvalues of Y. The all-size property holds iff both injectivity conditions and one of the two global strict curvature conditions hold.",
+      "correspondence": "The frozen target uses real matrix functional calculus and real spectrum cardinality. The geometric mean helper has the upstream gmInv body, and unfolding Rigid, Linearizable and altMean exposes the frozen left side. The scalar right sides coincide.",
+      "definitions": "Remark 2.1(2), Remark 2.2, and Definition 2.3 fix the spectrum, geometric mean, real linear combination, and alternative mean. Section 4, Eq. (6), makes the spectral functional calculus explicit.",
+      "hypotheses": "The function is positive and continuous on the positive reals with value one at one. A and B are same-order complex Hermitian positive definite matrices, and the size varies over the natural numbers.",
+      "reviewer": "site-review-3xvJXxHkGmPrfAh-ZD_QNPSOKot_iQSYtQLcau26m9E",
+      "scope": "The paper uses real, complex and quaternionic matrices. This registration takes the complex case at all finite orders. The pinned formal theorem has that same scope.",
+      "source_statement": "The unnumbered Question on p. 3 and Remark 4.4 on p. 11 of arXiv:2606.25150v1 ask for the same characterization. The frozen manuscript specifies complex matrices."
+    },
+    "dependencies": "The target imports Mathlib for matrices, positive definiteness, functional calculus, spectrum and convexity. The solution imports the pinned TrureTuring declaration in addition to Target.",
+    "domains": "The source functions and both injectivity tests use the open positive real interval. The Lean functions extend to real inputs, the matrix entries are complex, the functional calculus and spectrum are real, and the linear combination has real coefficients.",
+    "nonvacuity": "Positive definite identity matrices provide instances in each positive order. The Wasserstein representing function satisfies the function premises, and the paper gives the identity function as an example for which the all-size property fails.",
+    "preparer": "site-publication-37e69eba614f82f392798bd134363fd2fd1371bf",
+    "reviewer": "site-review-3xvJXxHkGmPrfAh-ZD_QNPSOKot_iQSYtQLcau26m9E",
+    "source_sha256": "335659663e085d63bd25d792abb77481fa40133f020463fc400d5481e98c8dae",
+    "target_digest": "3d35563baa446987473902b2de2bd7d3821da0e7b54cefc3ed50e0260ec29b83"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Raluca Dumitru",
+      "Jose Franco",
+      "Allan Merino"
+    ],
+    "locator": "§1, p. 3, unnumbered Question beginning “Can we characterize all functions”; restated in Remark 4.4, p. 11. This entry takes the complex-matrix case of the scalar domains in §2, p. 3.",
+    "path": "README.md",
+    "prior_credit": "Dumitru, Franco, and Merino give sufficient conditions in Theorem 4.2 and Remark 4.3. Theorem 3.2 settles the Wasserstein example. TrureTuring’s fixed declaration D5.S3.Quantum.Matrix.AlternativeMeanLinearization.result proves the characterization in the complex-matrix case.",
+    "revision": "37e69eba614f82f392798bd134363fd2fd1371bf",
+    "sha256": "335659663e085d63bd25d792abb77481fa40133f020463fc400d5481e98c8dae"
+  },
+  "source_digest": "335659663e085d63bd25d792abb77481fa40133f020463fc400d5481e98c8dae",
+  "sources": {
+    "README.md": {
+      "sha256": "335659663e085d63bd25d792abb77481fa40133f020463fc400d5481e98c8dae"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\nopen Matrix Unitary\nopen scoped ComplexOrder MatrixOrder\n\n/-- The matrix geometric mean of A⁻¹ with B. -/\nnoncomputable def dumitruFrancoMerinoGmInv {n : ℕ}\n    (A B : Matrix (Fin n) (Fin n) ℂ) : Matrix (Fin n) (Fin n) ℂ :=\n  cfc (fun x : ℝ => x ^ (-(1 / 2 : ℝ))) A *\n    cfc (fun x : ℝ => x ^ (1 / 2 : ℝ))\n      (cfc (fun x : ℝ => x ^ (1 / 2 : ℝ)) A * B *\n        cfc (fun x : ℝ => x ^ (1 / 2 : ℝ)) A) *\n    cfc (fun x : ℝ => x ^ (-(1 / 2 : ℝ))) A\n\n/-- The characterization for positive definite complex matrices of every finite size. -/\ndef wishpool_target_prop : Prop :=\n  ∀ (f : ℝ → ℝ), ContinuousOn f (Set.Ioi 0) →\n    (∀ x, 0 < x → 0 < f x) → f 1 = 1 →\n    ((∀ (n : ℕ) (A B : Matrix (Fin n) (Fin n) ℂ), A.PosDef → B.PosDef →\n      let Y := dumitruFrancoMerinoGmInv A B\n      (∃ a b : ℝ, cfc f Y * A * cfc f Y = a • A + b • B) ↔\n        (A * B = B * A ∧ (spectrum ℝ Y).ncard ≤ 2)) ↔\n      (Set.InjOn f (Set.Ioi 0) ∧\n        Set.InjOn (fun x => f x / x) (Set.Ioi 0) ∧\n        (StrictConvexOn ℝ (Set.Ioi 0) (fun s => f (Real.sqrt s) ^ 2) ∨\n          StrictConcaveOn ℝ (Set.Ioi 0) (fun s => f (Real.sqrt s) ^ 2))))\n",
+    "state": "preparing",
+    "target_digest": "3d35563baa446987473902b2de2bd7d3821da0e7b54cefc3ed50e0260ec29b83"
+  },
+  "target_id": "proposition"
+}
